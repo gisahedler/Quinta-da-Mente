@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Método V.O.Z.S. — Quinta da Mente</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --roxo: #2D1B4E;
+    --roxo-m: #4A2C7A;
+    --dourado: #C9982A;
+    --dourado-claro: #F5E6C0;
+    --creme: #FBF8F2;
+    --texto: #1A1A2E;
+    --texto-m: #4A4A6A;
+    --borda: rgba(45,27,78,0.12);
+    --verde-bg: #EAF5EE;
+    --verde-txt: #1A5C30;
+    --verde-dark: #0C3A1C;
+    --vermelho-bg: #FAEAEA;
+    --vermelho-txt: #6A1A1A;
+  }
+
+  html, body {
+    background: var(--creme);
+    color: var(--texto);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  .app { max-width: 430px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+
+  /* ── TOPO ── */
+  .topo {
+    background: var(--roxo);
+    padding: 1.5rem 1.25rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .topo-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; }
+  .topo-brand span { font-size: 11px; color: var(--dourado); font-weight: 500; letter-spacing: 1.5px; }
+  .topo-brand-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--dourado); opacity: 0.5; }
+
+  /* ── ABAS ── */
+  .abas {
+    display: flex;
+    gap: 0;
+    border-bottom: none;
+  }
+  .aba {
+    flex: 1;
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    color: rgba(255,255,255,0.45);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    outline: none;
+  }
+  .aba.active {
+    color: var(--dourado);
+    border-bottom-color: var(--dourado);
+  }
+
+  /* ── CONTEÚDO ── */
+  .tela { display: none; flex: 1; padding-bottom: 3rem; }
+  .tela.active { display: block; }
+
+  /* ── HERO SECTION ── */
+  .hero {
+    background: var(--roxo);
+    padding: 1.5rem 1.25rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--dourado);
+  }
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .hero p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+  /* ── SEÇÃO GENÉRICA ── */
+  .secao { padding: 1.25rem 1.25rem 0; }
+  .secao-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    color: var(--dourado);
+    margin-bottom: 0.75rem;
+  }
+
+  /* ── CARDS VOZS ── */
+  .vozs-cards { display: flex; flex-direction: column; gap: 10px; padding: 1.25rem; }
+  .vozs-card {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 0.5px solid var(--borda);
+    display: flex;
+  }
+  .vozs-letra {
+    width: 52px;
+    background: var(--roxo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .vozs-letra span {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--dourado);
+    font-weight: 600;
+  }
+  .vozs-corpo { flex: 1; padding: 0.9rem 1rem; background: #fff; }
+  .vozs-nome { font-size: 13px; font-weight: 500; color: var(--roxo); margin-bottom: 2px; }
+  .vozs-desc { font-size: 11px; color: var(--dourado); font-style: italic; margin-bottom: 8px; }
+  .vozs-txt { font-size: 12px; color: var(--texto-m); line-height: 1.6; margin-bottom: 8px; }
+  .vozs-ex {
+    padding: 8px 10px;
+    background: var(--creme);
+    border-radius: 8px;
+    border-left: 2px solid var(--dourado);
+    margin-bottom: 6px;
+  }
+  .vozs-ex:last-child { margin-bottom: 0; }
+  .ex-ruim { font-size: 11px; color: var(--vermelho-txt); margin-bottom: 3px; }
+  .ex-bom { font-size: 11px; color: var(--verde-dark); }
+  .ex-destaque { font-size: 11px; color: var(--roxo); font-style: italic; }
+
+  /* ── PAUSA ── */
+  .pausa-box {
+    margin: 0 1.25rem 1.25rem;
+    background: var(--roxo);
+    border-radius: 16px;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--dourado);
+  }
+  .pausa-titulo {
+    color: var(--dourado);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .pausa-steps { display: flex; flex-direction: column; gap: 10px; }
+  .pausa-step { display: flex; gap: 12px; align-items: center; }
+  .pnum {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--dourado);
+    color: var(--roxo);
+    font-size: 12px;
+    font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .ptxt { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.4; }
+  .ptxt strong { color: var(--dourado); font-weight: 500; }
+
+  /* ── PROGRAMAS ── */
+  .programa-cards { display: flex; flex-direction: column; gap: 12px; padding: 1.25rem; }
+  .prog-card { border-radius: 16px; overflow: hidden; border: 0.5px solid var(--borda); }
+  .prog-header { padding: 1rem 1.1rem 0.75rem; }
+  .prog-num { font-size: 10px; font-weight: 500; letter-spacing: 1px; margin-bottom: 4px; }
+  .prog-nome { font-family: 'Playfair Display', serif; font-size: 17px; margin-bottom: 4px; }
+  .prog-sub { font-size: 12px; }
+
+  .p1 .prog-header { background: #FAF0F0; }
+  .p1 .prog-num { color: #7A3030; }
+  .p1 .prog-nome { color: #4A1A1A; }
+  .p1 .prog-sub { color: #9A4040; }
+  .p1 .info-icon { background: #F5D0D0; color: #4A1A1A; }
+  .p1 .info-label { color: #7A3030; }
+  .p1 .info-txt { color: #4A1A1A; }
+
+  .p2 .prog-header { background: #EAF0FA; }
+  .p2 .prog-num { color: #1A3A7A; }
+  .p2 .prog-nome { color: #0C2A5C; }
+  .p2 .prog-sub { color: #2A4A8A; }
+  .p2 .info-icon { background: #C0D4F4; color: #0C2A5C; }
+  .p2 .info-label { color: #1A3A7A; }
+  .p2 .info-txt { color: #0C2A5C; }
+
+  .p3 .prog-header { background: #EAF5E8; }
+  .p3 .prog-num { color: #1A5C1A; }
+  .p3 .prog-nome { color: #0C3A0C; }
+  .p3 .prog-sub { color: #2A7A2A; }
+  .p3 .info-icon { background: #B8E0B4; color: #0C3A0C; }
+  .p3 .info-label { color: #1A5C1A; }
+  .p3 .info-txt { color: #0C3A0C; }
+
+  .prog-body { padding: 0.75rem 1.1rem; display: flex; flex-direction: column; gap: 10px; }
+  .info-row { display: flex; gap: 10px; align-items: flex-start; }
+  .info-icon {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; flex-shrink: 0; margin-top: 1px;
+  }
+  .info-label { font-size: 10px; font-weight: 500; letter-spacing: 0.5px; margin-bottom: 3px; }
+  .info-txt { font-size: 12px; line-height: 1.55; }
+
+  .antidoto {
+    background: #F7F5FB;
+    border-top: 0.5px solid var(--borda);
+    padding: 0.9rem 1.1rem;
+  }
+  .antidoto-label { font-size: 10px; font-weight: 500; color: var(--dourado); letter-spacing: 0.5px; margin-bottom: 5px; }
+  .antidoto-nome { font-size: 14px; font-weight: 500; color: var(--roxo); margin-bottom: 4px; }
+  .antidoto-txt { font-size: 12px; color: var(--texto-m); line-height: 1.55; margin-bottom: 8px; }
+  .antidoto-frase {
+    background: var(--roxo);
+    border-radius: 10px;
+    padding: 8px 12px;
+  }
+  .antidoto-frase p { font-size: 12px; color: var(--dourado); font-style: italic; line-height: 1.5; }
+
+  /* ── TRADUTOR ── */
+  .busca-wrap { padding: 1rem 1.25rem 0.5rem; }
+  .busca-wrap input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 0.5px solid var(--borda);
+    border-radius: 12px;
+    font-size: 14px;
+    background: #fff;
+    color: var(--texto);
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+  }
+  .busca-wrap input:focus { border-color: var(--roxo-m); }
+  .busca-wrap input::placeholder { color: #AAA; }
+
+  .cats-wrap { padding: 0.5rem 1.25rem; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .cats-wrap::-webkit-scrollbar { display: none; }
+  .cat-btn {
+    white-space: nowrap;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 0.5px solid var(--borda);
+    font-size: 12px;
+    cursor: pointer;
+    background: #fff;
+    color: var(--texto-m);
+    flex-shrink: 0;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .cat-btn.active { background: var(--roxo); color: var(--dourado); border-color: var(--roxo); font-weight: 500; }
+
+  .trad-count { padding: 0.25rem 1.25rem 0.5rem; font-size: 11px; color: #AAA; }
+
+  .trad-cards { padding: 0 1.25rem; display: flex; flex-direction: column; gap: 10px; }
+  .trad-card { border-radius: 14px; overflow: hidden; border: 0.5px solid var(--borda); }
+  .trad-top { background: var(--vermelho-bg); padding: 11px 13px; border-bottom: 0.5px solid rgba(200,100,100,0.15); }
+  .trad-bot { background: var(--verde-bg); padding: 11px 13px; }
+  .trad-label { font-size: 10px; font-weight: 500; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .trad-label-ruim { color: #9A3030; }
+  .trad-label-bom { color: #1A6A30; }
+  .trad-txt-ruim { font-size: 13px; color: var(--vermelho-txt); line-height: 1.5; }
+  .trad-txt-bom { font-size: 13px; color: var(--verde-dark); line-height: 1.5; }
+
+  /* ── FRASE FINAL ── */
+  .frase-final {
+    margin: 1.25rem 1.25rem 0;
+    padding: 1.1rem 1.25rem;
+    background: var(--roxo);
+    border-radius: 16px;
+    border: 1px solid var(--dourado);
+  }
+  .frase-final p {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--dourado);
+    text-align: center;
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  .rodape { text-align: center; font-size: 11px; color: #BBB; padding: 1.25rem 0 0; }
+
+  /* ── INTRO BOX ── */
+  .intro-box {
+    margin: 1.25rem 1.25rem 0;
+    background: #fff;
+    border-radius: 14px;
+    border: 0.5px solid var(--borda);
+    padding: 1rem 1.1rem;
+  }
+  .intro-box p { font-size: 13px; color: var(--texto-m); line-height: 1.65; }
+  .intro-box strong { color: var(--texto); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- TOPO FIXO -->
+  <div class="topo">
+    <div class="topo-brand">
+      <span>QUINTA DA MENTE</span>
+      <div class="topo-brand-dot"></div>
+      <span>MATERIAL DE ESTUDO</span>
+    </div>
+    <div class="abas">
+      <button class="aba active" onclick="mudarTela(0)">V.O.Z.S.</button>
+      <button class="aba" onclick="mudarTela(1)">3 Programas</button>
+      <button class="aba" onclick="mudarTela(2)">Tradutor</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════ TELA 1 — VOZS -->
+  <div class="tela active" id="tela-0">
+    <div class="hero">
+      <h2>Método V.O.Z.S.</h2>
+      <p>Seu guia para conduzir qualquer conversa difícil</p>
+    </div>
+
+    <div class="vozs-cards">
+
+      <div class="vozs-card">
+        <div class="vozs-letra"><span>V</span></div>
+        <div class="vozs-corpo">
+          <div class="vozs-nome">VALIDAR</div>
+          <div class="vozs-desc">Ouvir de verdade antes de falar</div>
+          <div class="vozs-txt">Você não valida porque o outro tem razão. Você valida porque sem isso, ninguém te ouve. Quando alguém se sente ouvido — a defesa abaixa.</div>
+          <div class="vozs-ex">
+            <div class="ex-ruim">❌ "Claro que escuto você!"</div>
+            <div class="ex-bom">✔ "Você está se sentindo ignorada, é isso?"</div>
+          </div>
+          <div class="vozs-ex">
+            <div class="ex-destaque">Quando algo te ativa: "Me conta mais."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vozs-card">
+        <div class="vozs-letra"><span>O</span></div>
+        <div class="vozs-corpo">
+          <div class="vozs-nome">ORGANIZAR</div>
+          <div class="vozs-desc">Estruturar antes de soltar</div>
+          <div class="vozs-txt">O cérebro ativado não organiza — ele descarrega. Estruture antes de falar em 3 elementos:</div>
+          <div class="vozs-ex">
+            <div class="ex-destaque">1. Fato — o que aconteceu, sem julgamento</div>
+            <div class="ex-destaque">2. Emoção — como você se sentiu</div>
+            <div class="ex-destaque">3. Pedido — o que você quer, claramente</div>
+          </div>
+          <div class="vozs-ex">
+            <div class="ex-ruim">❌ "Você só pensa em você!"</div>
+            <div class="ex-bom">✔ "Quando isso acontece [fato], eu me sinto [emoção], e queria [pedido]."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vozs-card">
+        <div class="vozs-letra"><span>Z</span></div>
+        <div class="vozs-corpo">
+          <div class="vozs-nome">ZERO ATAQUE</div>
+          <div class="vozs-desc">Falar sem ativar a defesa do outro</div>
+          <div class="vozs-txt">Começar com "você" acusatório ativa a defesa do outro em menos de meio segundo. Ele para de ouvir — e começa a se defender.</div>
+          <div class="vozs-ex">
+            <div class="ex-ruim">❌ "Você fez, você sempre, você nunca..."</div>
+            <div class="ex-bom">✔ "Quando isso acontece... eu sinto..."</div>
+          </div>
+          <div class="vozs-ex">
+            <div class="ex-destaque">"A mulher que fala sem atacar não é fraca. É a única sendo ouvida."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vozs-card">
+        <div class="vozs-letra"><span>S</span></div>
+        <div class="vozs-corpo">
+          <div class="vozs-nome">SILÊNCIO ESTRATÉGICO</div>
+          <div class="vozs-desc">Quando parar é mais poderoso</div>
+          <div class="vozs-txt">Silêncio de medo: você cala com medo. Adoece. Silêncio de poder: você cala porque já disse o necessário. A diferença está na convicção.</div>
+          <div class="vozs-ex">
+            <div class="ex-ruim">❌ Fala, repete, insiste, explica de novo...</div>
+            <div class="ex-bom">✔ Fala uma vez. Com clareza. Para.</div>
+          </div>
+          <div class="vozs-ex">
+            <div class="ex-destaque">"Quem precisa convencer demais ainda não acredita em si mesma."</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pausa-box">
+      <div class="pausa-titulo">A PAUSA DE 6 SEGUNDOS</div>
+      <div class="pausa-steps">
+        <div class="pausa-step"><div class="pnum">1</div><div class="ptxt">Respira fundo — <strong>2 segundos</strong></div></div>
+        <div class="pausa-step"><div class="pnum">2</div><div class="ptxt">Repete o que o outro disse — <strong>2 segundos</strong></div></div>
+        <div class="pausa-step"><div class="pnum">3</div><div class="ptxt">O que eu quero que aconteça depois? — <strong>2 segundos</strong></div></div>
+        <div class="pausa-step"><div class="pnum">4</div><div class="ptxt"><strong>Agora fala.</strong></div></div>
+      </div>
+    </div>
+
+    <div class="frase-final">
+      <p>"Você não aprendeu a falar melhor. Você aprendeu a conduzir uma conversa."</p>
+    </div>
+    <div class="rodape">Quinta da Mente • quintadamente.com.br</div>
+  </div>
+
+  <!-- ════════════════════════════════ TELA 2 — 3 PROGRAMAS -->
+  <div class="tela" id="tela-1">
+    <div class="hero">
+      <h2>Os 3 Programas que controlam como você fala</h2>
+      <p>Entenda a origem — e o antídoto de cada um</p>
+    </div>
+
+    <div class="intro-box">
+      <p>Você não fala assim porque <strong>quer</strong>. Você fala assim porque foi <strong>programada</strong>. Cada programa nasceu como uma solução — e virou um padrão que te impede de ser ouvida.</p>
+    </div>
+
+    <div class="programa-cards">
+
+      <div class="prog-card p1">
+        <div class="prog-header">
+          <div class="prog-num">PROGRAMA 01</div>
+          <div class="prog-nome">A Voz da Sobrevivência</div>
+          <div class="prog-sub">Você grita para ser ouvida</div>
+        </div>
+        <div class="prog-body">
+          <div class="info-row">
+            <div class="info-icon">🌱</div>
+            <div>
+              <div class="info-label">DE ONDE VEM</div>
+              <div class="info-txt">Você cresceu num ambiente onde precisava aumentar o volume para ser notada. Intensidade gerava atenção — então seu sistema aprendeu isso.</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">⚡</div>
+            <div>
+              <div class="info-label">O RESULTADO</div>
+              <div class="info-txt">O outro interpreta volume como ataque. E se defende. Você fala mais alto. Ele fecha mais. Ninguém é ouvido.</div>
+            </div>
+          </div>
+        </div>
+        <div class="antidoto">
+          <div class="antidoto-label">✦ ANTÍDOTO — LETRA Z</div>
+          <div class="antidoto-nome">Zero Ataque</div>
+          <div class="antidoto-txt">Antes de falar, respira. Pergunta: o que eu quero que aconteça depois? Depois fala — mais baixo, mais devagar, mais firme.</div>
+          <div class="antidoto-frase"><p>"Quem grita não é ouvido. É evitado."</p></div>
+        </div>
+      </div>
+
+      <div class="prog-card p2">
+        <div class="prog-header">
+          <div class="prog-num">PROGRAMA 02</div>
+          <div class="prog-nome">A Voz do Apagamento</div>
+          <div class="prog-sub">Você começa a falar — e recua</div>
+        </div>
+        <div class="prog-body">
+          <div class="info-row">
+            <div class="info-icon">🌱</div>
+            <div>
+              <div class="info-label">DE ONDE VEM</div>
+              <div class="info-txt">Você aprendeu que sua voz incomodava. Que era melhor ceder, concordar, não criar conflito. Falar tinha um preço — então você parou de falar.</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">⚡</div>
+            <div>
+              <div class="info-label">O RESULTADO</div>
+              <div class="info-txt">O outro não leva a sério. Não porque você é irrelevante. Porque sua própria voz comunica: "não precisa me ouvir."</div>
+            </div>
+          </div>
+        </div>
+        <div class="antidoto">
+          <div class="antidoto-label">✦ ANTÍDOTO — LETRA S</div>
+          <div class="antidoto-nome">Silêncio Estratégico</div>
+          <div class="antidoto-txt">Fala uma vez. Com clareza. E para. O silêncio depois de uma frase firme tem mais peso do que dez frases fracas.</div>
+          <div class="antidoto-frase"><p>"A diferença não está no volume. Está na convicção."</p></div>
+        </div>
+      </div>
+
+      <div class="prog-card p3">
+        <div class="prog-header">
+          <div class="prog-num">PROGRAMA 03</div>
+          <div class="prog-nome">A Voz da Explicação Infinita</div>
+          <div class="prog-sub">Você se explica demais</div>
+        </div>
+        <div class="prog-body">
+          <div class="info-row">
+            <div class="info-icon">🌱</div>
+            <div>
+              <div class="info-label">DE ONDE VEM</div>
+              <div class="info-txt">Você cresceu precisando justificar quem você é. Suas escolhas, suas emoções, sua existência. Uma frase nunca bastava — você precisava provar.</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">⚡</div>
+            <div>
+              <div class="info-label">O RESULTADO</div>
+              <div class="info-txt">A mensagem se dilui. A força some. O outro para de ouvir no meio — porque parece que nunca vai terminar.</div>
+            </div>
+          </div>
+        </div>
+        <div class="antidoto">
+          <div class="antidoto-label">✦ ANTÍDOTO — LETRA O</div>
+          <div class="antidoto-nome">Organizar</div>
+          <div class="antidoto-txt">Fato. Emoção. Pedido. Três elementos. Nada mais. Você corta o ruído e entrega só o que importa.</div>
+          <div class="antidoto-frase"><p>"Quem se explica demais ainda não acredita no que está dizendo."</p></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="frase-final" style="margin-top:1.25rem;">
+      <p>"Reação é automática. Resposta é escolhida."</p>
+    </div>
+    <div class="rodape">Quinta da Mente • quintadamente.com.br</div>
+  </div>
+
+  <!-- ════════════════════════════════ TELA 3 — TRADUTOR -->
+  <div class="tela" id="tela-2">
+    <div class="hero">
+      <h2>Tradutor de Conversas</h2>
+      <p>De como você fala hoje — para como o outro consegue ouvir</p>
+    </div>
+
+    <div class="busca-wrap">
+      <input type="text" id="busca" placeholder="Buscar uma frase..." oninput="filtrar()">
+    </div>
+
+    <div class="cats-wrap" id="cats"></div>
+    <div class="trad-count" id="count"></div>
+    <div class="trad-cards" id="cards"></div>
+
+    <div class="frase-final" style="margin-top:1.25rem;">
+      <p>"Você não aprendeu a falar melhor. Você aprendeu a conduzir uma conversa."</p>
+    </div>
+    <div class="rodape">Quinta da Mente • quintadamente.com.br</div>
+  </div>
+
+</div>
+
+<script>
+// NAVEGAÇÃO
+function mudarTela(i) {
+  document.querySelectorAll('.tela').forEach((t,j) => t.classList.toggle('active', i===j));
+  document.querySelectorAll('.aba').forEach((a,j) => a.classList.toggle('active', i===j));
+  window.scrollTo(0,0);
+}
+
+// DADOS TRADUTOR
+const dados = [
+  {cat:"Relacionamento", e:"Você nunca me ajuda com nada!", b:"Eu tô sobrecarregada. Me ajuda a dividir isso?"},
+  {cat:"Relacionamento", e:"Você só pensa em você!", b:"Quando você age assim eu me sinto deixada de lado. Isso me machuca."},
+  {cat:"Relacionamento", e:"Você nunca me ouve!", b:"Agora eu preciso que você me ouça. Sem celular, sem distração."},
+  {cat:"Relacionamento", e:"Você sempre faz isso!", b:"Isso já aconteceu outras vezes e eu fico mal quando acontece. A gente precisa conversar."},
+  {cat:"Relacionamento", e:"Você me ignorou o dia todo!", b:"Quando fico sem resposta sua fico ansiosa. Tá tudo bem com a gente?"},
+  {cat:"Relacionamento", e:"Você não me valoriza!", b:"Você é tão atencioso quando quer — o que tá acontecendo com a gente?"},
+  {cat:"Relacionamento", e:"Você prometeu e não cumpriu!", b:"Quando você fala uma coisa e faz outra eu perco o chão. Isso me desestabiliza."},
+  {cat:"Relacionamento", e:"Você tá sempre no celular!", b:"Quando a gente tá junto e você some no celular — eu sinto que não tô aqui pra você."},
+  {cat:"Relacionamento", e:"Você nunca me elogia!", b:"Eu sei que você me ama. Mas às vezes eu preciso ouvir isso. Faz diferença pra mim."},
+  {cat:"Relacionamento", e:"Você sempre coloca o trabalho na frente!", b:"Você é tão dedicado — mas às vezes eu fico me perguntando onde eu entro nisso."},
+  {cat:"Relacionamento", e:"Você nunca pede desculpa!", b:"Quando algo errado passa sem reconhecimento eu fico ressentida. Só um 'errei' já muda tudo."},
+  {cat:"Relacionamento", e:"Você não me defende nunca!", b:"Quando fico sozinha em situações difíceis me sinto desamparada. Queria sentir que você tá do meu lado."},
+  {cat:"Relacionamento", e:"Você me trata mal na frente dos outros!", b:"Quando você me corrige na frente de gente eu fico humilhada. Faz isso em particular, por favor."},
+  {cat:"Filhos", e:"Você nunca me escuta!", b:"Para um segundo pra mim? Eu preciso que você me ouça agora."},
+  {cat:"Filhos", e:"Você é ingrato depois de tudo que faço!", b:"Às vezes eu fico com a sensação de que meu esforço é invisível pra você. Isso me cansa."},
+  {cat:"Filhos", e:"Você só quer saber de você mesmo!", b:"Quando você some sem dar satisfação eu fico preocupada. Me manda uma mensagem, tá?"},
+  {cat:"Filhos", e:"Você não me respeita!", b:"Quando você fala comigo nesse tom eu trava. Conversa comigo diferente."},
+  {cat:"Filhos", e:"Você nunca ajuda em casa!", b:"Eu tô esgotada fazendo tudo sozinha. Você pode assumir uma coisa aqui?"},
+  {cat:"Filhos", e:"Você só aparece quando precisa de algo!", b:"Eu adoro estar aqui pra você. Mas queria que você também viesse quando tá bem."},
+  {cat:"Família", e:"Você sempre me critica!", b:"Você é tão cuidadosa — mas às vezes o que eu ouço parece mais crítica do que cuidado."},
+  {cat:"Família", e:"Você nunca me apoiou!", b:"Em alguns momentos importantes eu me senti muito sozinha. Isso ainda pesa em mim."},
+  {cat:"Família", e:"Você me compara com minha irmã!", b:"Quando você me compara com ela eu me sinto pequena. Eu só quero ser vista como sou."},
+  {cat:"Família", e:"Você mete o nariz na minha vida!", b:"Eu sei que você se preocupa. Mas algumas decisões são minhas. Posso contar com seu apoio mesmo quando você não concorda?"},
+  {cat:"Família", e:"Você nunca acha que eu faço algo certo!", b:"Eu ouço muito o que tá errado. Às vezes eu só queria ouvir que tá bom."},
+  {cat:"Família", e:"Você trata meu irmão diferente de mim!", b:"Às vezes sinto que o tratamento não é igual. Tem algo entre a gente que não foi resolvido?"},
+  {cat:"Trabalho", e:"Você nunca reconhece meu trabalho!", b:"Você sempre reconhece o esforço dos outros — o que aconteceu com o meu?"},
+  {cat:"Trabalho", e:"Você sempre passa o trabalho pra mim!", b:"Eu tô com mais do que consigo entregar bem. A gente pode redistribuir isso?"},
+  {cat:"Trabalho", e:"Você me deixa de fora das decisões!", b:"Quando decisões que me afetam acontecem sem mim eu me sinto desconsiderada. Quero participar disso."},
+  {cat:"Trabalho", e:"Você nunca cumpre o que combina!", b:"Quando o que a gente combina não acontece eu fico insegura. Posso contar com você nesse ponto?"},
+  {cat:"Trabalho", e:"Você me interrompe toda vez que falo!", b:"Deixa eu terminar — aí você fala."},
+  {cat:"Trabalho", e:"Você não confia no meu trabalho!", b:"Você confia tanto no time — o que eu preciso fazer pra ter mais autonomia aqui?"},
+  {cat:"Trabalho", e:"Você fala mal de mim pras outras pessoas!", b:"Se tiver algo sobre mim, fala direto comigo. Prefiro muito mais assim."},
+  {cat:"Amizade", e:"Você sumiu sem dar explicação!", b:"Você sumiu e eu fiquei sem entender. Tá tudo bem com você? Com a gente?"},
+  {cat:"Amizade", e:"Você só me procura quando está mal!", b:"Eu gosto de estar aqui pra você. Mas queria que você também aparecesse quando tá bem."},
+  {cat:"Amizade", e:"Você nunca tem tempo pra mim!", b:"Toda vez que proponho algo você não pode. Tô sentindo que a gente tá se afastando. É isso?"},
+  {cat:"Amizade", e:"Você contou meu segredo!", b:"Eu confiei em você com aquilo e você compartilhou. Isso me machucou muito."},
+  {cat:"Amizade", e:"Você me ignorou na frente de todo mundo!", b:"Quando fui ignorada ali eu me senti humilhada. O que aconteceu?"},
+  {cat:"Comigo mesma", e:"Eu sou horrível, não sei fazer nada certo!", b:"Eu errei nessa situação. O que eu aprendo com isso?"},
+  {cat:"Comigo mesma", e:"Eu nunca vou mudar!", b:"Mudar é difícil e leva tempo. Eu tô no processo."},
+  {cat:"Comigo mesma", e:"Eu sou muito sensível, o problema sou eu!", b:"Eu sinto fundo. Isso não é fraqueza — é o que me torna quem eu sou."},
+  {cat:"Comigo mesma", e:"Eu estrago tudo sempre!", b:"Errei nessa. Não define quem eu sou."},
+  {cat:"Comigo mesma", e:"Eu não mereço ser feliz!", b:"Eu mereço. E vou entender o que me impede de acreditar nisso."},
+  {cat:"Comigo mesma", e:"Eu sou difícil de amar!", b:"Eu aprendi padrões que não me servem. Posso aprender outros."},
+  {cat:"Dia a dia", e:"Ninguém aqui me respeita!", b:"Eu tô aceitando ser tratada de um jeito que não quero. Isso precisa mudar — começando por mim."},
+  {cat:"Dia a dia", e:"Todo mundo me usa!", b:"Eu dou demais sem colocar limite. Isso é meu pra resolver."},
+  {cat:"Dia a dia", e:"Você sempre chega atrasado!", b:"Quando espero muito tempo fico irritada. O horário combinado importa pra mim."},
+  {cat:"Dia a dia", e:"Você me trata como criança!", b:"Quando decidem por mim sem me perguntar — eu me sinto pequena. Eu sou adulta."},
+  {cat:"Dia a dia", e:"Você critica tudo que eu faço!", b:"Você é tão perspicaz — mas às vezes eu ouço mais o que tá errado do que o que tá certo."},
+  {cat:"Dia a dia", e:"Você não me apoia nos meus sonhos!", b:"Quando compartilho algo que importa pra mim e não encontro apoio — me sinto sozinha nisso."},
+  {cat:"Dia a dia", e:"Você me faz sentir burra!", b:"Quando há impaciência com minhas dúvidas — eu me fecho. Me dá mais espaço pra entender."},
+  {cat:"Dia a dia", e:"Você me faz sentir que sou o problema sempre!", b:"Toda vez que há conflito fico com a sensação de que sou eu o problema. Isso é dividido entre nós dois."},
+];
+
+const todasCats = ["Todas", ...new Set(dados.map(d => d.cat))];
+let catAtiva = "Todas";
+
+function renderCats() {
+  document.getElementById("cats").innerHTML = todasCats.map(c =>
+    `<button class="cat-btn${c===catAtiva?' active':''}" onclick="setCat('${c}')">${c}</button>`
+  ).join("");
+}
+
+function setCat(c) { catAtiva = c; renderCats(); filtrar(); }
+
+function filtrar() {
+  const q = document.getElementById("busca").value.toLowerCase();
+  const r = dados.filter(d =>
+    (catAtiva==="Todas" || d.cat===catAtiva) &&
+    (!q || d.e.toLowerCase().includes(q) || d.b.toLowerCase().includes(q))
+  );
+  document.getElementById("count").textContent = r.length + " frases";
+  document.getElementById("cards").innerHTML = r.map(d => `
+    <div class="trad-card">
+      <div class="trad-top">
+        <div class="trad-label trad-label-ruim">❌ COMO VOCÊ FALA HOJE</div>
+        <div class="trad-txt-ruim">${d.e}</div>
+      </div>
+      <div class="trad-bot">
+        <div class="trad-label trad-label-bom">✔ COM O V.O.Z.S.</div>
+        <div class="trad-txt-bom">${d.b}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+renderCats();
+filtrar();
+</script>
+</body>
+</html>
